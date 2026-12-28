@@ -1,0 +1,89 @@
+{
+  "schema_version": 1,
+  "config_name": "qwen4-35b-a3b-cloudroom-3bit-polystrata",
+  "config_type": "portable-template",
+  "description": "Portable reference configuration for running Qwen4-35B-A3B-Cloudroom 3-bit GGUF with PolyStrata. Replace the path variables before using it on another machine.",
+  "model": {
+    "id": "qwen4-35b-a3b-cloudroom-3bit",
+    "display_name": "Qwen4-35B-A3B-Cloudroom-3bit",
+    "architecture": "qwen4exp",
+    "quantization": "3-bit GGUF",
+    "file": "${MODEL_DIR}/Qwen4-35B-A3B-Cloudroom-3bit.gguf",
+    "tokenizer_directory": "${POLYSTRATA_DATA_ROOT}/packs/qwen4-qwen4-35b-a3b-cloudroom-3bit/tokenizer",
+    "expert_profile": "${POLYSTRATA_DATA_ROOT}/packs/qwen4-qwen4-35b-a3b-cloudroom-3bit/expert-profile.txt"
+  },
+  "runtime": {
+    "engine": "PolyStrata",
+    "engine_version_tested": "0.1.66",
+    "executable": "${POLYSTRATA_ROOT}/terminal/engine-poly/strata-poly.exe",
+    "working_directory": "${POLYSTRATA_ROOT}/terminal",
+    "gpu_index": 0,
+    "gpus_asked": true,
+    "server_port": 8080,
+    "cuda_library_directories": [
+      "${CUDA_ROOT}/bin",
+      "${CUDA_ROOT}/bin/x64"
+    ],
+    "arguments": [
+      "--model",
+      "${MODEL_DIR}/Qwen4-35B-A3B-Cloudroom-3bit.gguf",
+      "--max-context",
+      "262144",
+      "--expert-profile",
+      "${POLYSTRATA_DATA_ROOT}/packs/qwen4-qwen4-35b-a3b-cloudroom-3bit/expert-profile.txt",
+      "--vram-reserve-mib",
+      "512",
+      "--max-vram-mib",
+      "7168",
+      "--vram-pool",
+      "--expert-swaps",
+      "128",
+      "--threads",
+      "10",
+      "--window",
+      "8",
+      "--mtp-window",
+      "8",
+      "--kv",
+      "q8_0",
+      "--prompt-batch",
+      "1024"
+    ]
+  },
+  "vision": {
+    "enabled": true,
+    "executable": "${POLYSTRATA_ROOT}/terminal/engine-poly/strata-vision.exe",
+    "model": "${MODEL_DIR}/Qwen4-35B-A3B-Cloudroom-3bit.gguf",
+    "mmproj": "${MODEL_DIR}/mmproj-BF16.gguf",
+    "gpu": true,
+    "max_tokens": 300,
+    "threads": 10
+  },
+  "path_variables": {
+    "POLYSTRATA_ROOT": "Path to the PolyStrata application directory (the folder containing terminal).",
+    "POLYSTRATA_DATA_ROOT": "Path to the PolyStrata data directory (the folder containing packs).",
+    "MODEL_DIR": "Directory containing the model GGUF and vision mmproj GGUF.",
+    "CUDA_ROOT": "CUDA Toolkit installation directory, for example the CUDA 13.5 installation root."
+  },
+  "reference_hardware": {
+    "cpu": "Intel Core i5-13400F",
+    "cpu_cores": 10,
+    "cpu_threads": 16,
+    "gpu": "NVIDIA GeForce RTX 4060",
+    "gpu_vram_mib": 8188,
+    "system_ram_gib": 15.8,
+    "operating_system": "Windows 11",
+    "cuda_version": "13.5",
+    "nvidia_driver": "621.14"
+  },
+  "benchmark_context": {
+    "configured_max_context_tokens": 262144,
+    "largest_recorded_prompt_tokens": 32049,
+    "note": "The configured context limit is not the same as a demonstrated benchmark length. The largest recorded prompt in the long-context run was 32,049 tokens."
+  },
+  "notes": [
+    "This is a documentation template, not a drop-in PolyStrata config file: replace the ${...} path variables with valid local paths before launching.",
+    "The runtime arguments preserve the values used in the recorded benchmark setup.",
+    "The vision settings are included separately from the main engine argument list."
+  ]
+}
