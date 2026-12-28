@@ -46,7 +46,9 @@ More hardware and software details: [`docs/HARDWARE.md`](docs/HARDWARE.md).
 | Agent follow-up TTFT | **7.114 s** | 6.018–7.774 s | 25 turns | Client-measured over HTTP |
 | Agent conversation-cache hit rate | **69.1%** | 69.0–69.1% | 5 sessions | Follow-up turns |
 
-The benchmark suite took **411 seconds** in total. See the [full run report](results/2026-12-27/REPORT.md) and [raw JSON results](results/2026-12-27/polystrata-qwen4-35b-a3b-cloudroom-3bit.json).
+The standard PolyStrata benchmark suite took **411 seconds** in total.
+
+See the [full run report](results/qwen4-35b-a3b-cloudroom-3bit/2026-12-27/REPORT.md) and [raw PolyStrata JSON results](results/qwen4-35b-a3b-cloudroom-3bit/2026-12-27/performance/polystrata-0.1.66/polystrata-qwen4-35b-a3b-cloudroom-3bit.json).
 
 ## Important interpretation notes
 
